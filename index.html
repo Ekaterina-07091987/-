@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binanse WebSocket Client</title>
+    <link rel="stylesheet" href="./styles.css"/>
+</head>
+<body>
+    <h1>Курсы Binanse</h1>
+    <div id="status">Подключение...</div>
+    <div id="prices"></div>
+
+    <script>
+        const ws = new WebSocket("ws://localhost:8080");
+
+        ws.onopen = () => {
+            document.getElementById("status").textContent = "Подключено!";
+        };
+        ws.onmessage = (event) => {
+            const message = JSON.parse(event.data);
+            const data = message.data;
+            const symbol = data.s.toUpperCase();
+            const price = `$${parseFloat(data.c).toFixed(2)}`;
+
+            let el = document.getElementById(symbol);
+            
+            if(!el){
+                el = document.createElement("div");
+                el.id = symbol;
+                el.className = 'price-item';
+                document.getElementById('prices').appendChild(el);
+            }
+            
+            el.innerHTML = `<span class="symbol">${symbol.toUpperCase()}</span> <span class="price">$${price}</span>`;
+
+        };
+
+        ws.onclose = () => {
+            console.log("Соединение закрыто");
+        };
+    </script>
+</body>
+</html>

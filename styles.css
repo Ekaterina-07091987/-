@@ -1,0 +1,90 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f6f3ea;
+  color: #3f434a;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+h1 {
+  text-align: center;
+  font-size: 54px;
+  font-weight: 800;
+  margin: 40px 0 20px;
+  color: #3f434a;
+}
+
+#status {
+  display: block !important;
+  width: 100% !important;
+  max-width: 1180px !important;
+  margin: 0 auto 34px !important;
+  padding: 16px 20px !important;
+  background: #0d84ff !important;
+  color: #ffffff !important;
+  text-align: center !important;
+  font-size: 28px !important;
+  font-weight: 700 !important;
+  border-radius: 6px !important;
+  box-shadow: 0 4px 10px rgba(13, 132, 255, 0.25) !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative !important;
+  z-index: 10 !important;
+  box-sizing: border-box !important;
+}
+
+#prices {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 12px;
+  overflow: visible;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+#prices > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 24px;
+  border-bottom: 1px solid #eceff3;
+  font-size: 20px;
+  gap: 20px;
+  box-sizing: border-box;
+  min-width: 0;
+  overflow: visible;
+}
+
+#prices > div:last-child {
+  border-bottom: none;
+}
+
+#prices > div > *:first-child {
+  font-weight: 700;
+  color: #3f434a;
+  min-width: 130px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  text-align: left;
+}
+
+#prices > div > *:last-child {
+  font-weight: 700;
+  color: #4caf50;
+  min-width: 160px;
+  text-align: right;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding-left: 16px;
+  box-sizing: border-box;
+}
+
+.price.up {
+  color: #27ae60;
+}
+
+.price.down {
+  color: #c0392b;
+}
